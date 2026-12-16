@@ -1,0 +1,678 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/world/grass_tile.png" id="2_grass"]
+[ext_resource type="Texture2D" path="res://assets/world/tree.png" id="3_tree"]
+[ext_resource type="Texture2D" path="res://assets/world/pine_tree.png" id="4_pine"]
+[ext_resource type="Texture2D" path="res://assets/world/bush.png" id="5_bush"]
+[ext_resource type="Texture2D" path="res://assets/world/flower_patch.png" id="6_flower"]
+[ext_resource type="Texture2D" path="res://assets/world/rock.png" id="7_rock"]
+[ext_resource type="Texture2D" path="res://assets/world/pond.png" id="8_pond"]
+[ext_resource type="Texture2D" path="res://assets/world/house_25d.png" id="9_house"]
+[ext_resource type="Texture2D" path="res://assets/world/fence_h.png" id="10_fence_h"]
+[ext_resource type="Texture2D" path="res://assets/world/fence_v.png" id="11_fence_v"]
+[ext_resource type="Texture2D" path="res://assets/world/mailbox.png" id="12_mailbox"]
+[ext_resource type="Texture2D" path="res://assets/world/shipping_bin.png" id="13_bin"]
+[ext_resource type="Texture2D" path="res://assets/world/soil_plot.png" id="14_soil"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_house"]
+size = Vector2(340, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fence_h"]
+size = Vector2(124, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fence_v"]
+size = Vector2(18, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bin"]
+size = Vector2(68, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mailbox"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tree"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bush"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rock"]
+radius = 20.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pond"]
+radius = 68.0
+height = 240.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1960, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(40, 1320)
+
+[node name="World" type="Node2D"]
+
+[node name="GrassGround" type="TextureRect" parent="."]
+texture_repeat = 2
+offset_left = -960.0
+offset_top = -640.0
+offset_right = 960.0
+offset_bottom = 640.0
+texture = ExtResource("2_grass")
+stretch_mode = 1
+
+[node name="DirtYard" type="Polygon2D" parent="."]
+color = Color(0.84, 0.65, 0.35, 0.92)
+polygon = PackedVector2Array(-300, -50, 190, -50, 280, -20, 420, 40, 560, 120, 460, 180, 260, 110, 220, 220, -320, 220, -380, 80)
+
+[node name="NorthPath" type="Line2D" parent="."]
+points = PackedVector2Array(-580, -380, -480, -220, -320, 40, -180, 40)
+width = 76.0
+default_color = Color(0.84, 0.65, 0.35, 0.92)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="SouthPath" type="Line2D" parent="."]
+points = PackedVector2Array(260, 80, 540, 120, 760, 180)
+width = 82.0
+default_color = Color(0.84, 0.65, 0.35, 0.92)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="SoilPlot0" type="Sprite2D" parent="."]
+position = Vector2(-210, 145)
+texture = ExtResource("14_soil")
+
+[node name="SoilPlot1" type="Sprite2D" parent="."]
+position = Vector2(-30, 145)
+texture = ExtResource("14_soil")
+
+[node name="SoilPlot2" type="Sprite2D" parent="."]
+position = Vector2(150, 145)
+texture = ExtResource("14_soil")
+
+[node name="Pond" type="StaticBody2D" parent="."]
+position = Vector2(490, 320)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pond"]
+texture = ExtResource("8_pond")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pond"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_pond")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="YSort" instance=ExtResource("1_player")]
+position = Vector2(20, 10)
+
+[node name="House25D" type="StaticBody2D" parent="YSort"]
+position = Vector2(-60, -86)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/House25D"]
+texture = ExtResource("9_house")
+offset = Vector2(0, -156)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/House25D"]
+position = Vector2(-4, -52)
+shape = SubResource("RectangleShape2D_house")
+
+[node name="Mailbox" type="StaticBody2D" parent="YSort"]
+position = Vector2(148, -76)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Mailbox"]
+texture = ExtResource("12_mailbox")
+offset = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Mailbox"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_mailbox")
+
+[node name="ShippingBin" type="StaticBody2D" parent="YSort"]
+position = Vector2(275, -135)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/ShippingBin"]
+texture = ExtResource("13_bin")
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/ShippingBin"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_bin")
+
+[node name="FenceH0" type="StaticBody2D" parent="YSort"]
+position = Vector2(-440, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH0"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH0"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH1" type="StaticBody2D" parent="YSort"]
+position = Vector2(-316, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH1"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH1"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH2" type="StaticBody2D" parent="YSort"]
+position = Vector2(-192, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH2"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH2"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH3" type="StaticBody2D" parent="YSort"]
+position = Vector2(-68, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH3"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH3"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH4" type="StaticBody2D" parent="YSort"]
+position = Vector2(56, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH4"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH4"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH5" type="StaticBody2D" parent="YSort"]
+position = Vector2(180, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH5"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH5"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH6" type="StaticBody2D" parent="YSort"]
+position = Vector2(304, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH6"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH6"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceH7" type="StaticBody2D" parent="YSort"]
+position = Vector2(428, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceH7"]
+texture = ExtResource("10_fence_h")
+offset = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceH7"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_fence_h")
+
+[node name="FenceV0" type="StaticBody2D" parent="YSort"]
+position = Vector2(620, -290)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceV0"]
+texture = ExtResource("11_fence_v")
+offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceV0"]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_fence_v")
+
+[node name="FenceV1" type="StaticBody2D" parent="YSort"]
+position = Vector2(620, -202)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceV1"]
+texture = ExtResource("11_fence_v")
+offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceV1"]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_fence_v")
+
+[node name="FenceV2" type="StaticBody2D" parent="YSort"]
+position = Vector2(620, -114)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceV2"]
+texture = ExtResource("11_fence_v")
+offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceV2"]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_fence_v")
+
+[node name="FenceV3" type="StaticBody2D" parent="YSort"]
+position = Vector2(620, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/FenceV3"]
+texture = ExtResource("11_fence_v")
+offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/FenceV3"]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_fence_v")
+
+[node name="Pine0" type="StaticBody2D" parent="YSort"]
+position = Vector2(-760, -420)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine0"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine0"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine1" type="StaticBody2D" parent="YSort"]
+position = Vector2(-580, -460)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine1"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine1"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine2" type="StaticBody2D" parent="YSort"]
+position = Vector2(-780, -160)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine2"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine2"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine3" type="StaticBody2D" parent="YSort"]
+position = Vector2(-640, -60)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine3"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine3"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine4" type="StaticBody2D" parent="YSort"]
+position = Vector2(-740, 220)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine4"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine4"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine5" type="StaticBody2D" parent="YSort"]
+position = Vector2(-620, 440)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine5"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine5"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine6" type="StaticBody2D" parent="YSort"]
+position = Vector2(350, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine6"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine6"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine7" type="StaticBody2D" parent="YSort"]
+position = Vector2(760, -360)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine7"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine7"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine8" type="StaticBody2D" parent="YSort"]
+position = Vector2(780, -120)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine8"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine8"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine9" type="StaticBody2D" parent="YSort"]
+position = Vector2(760, 380)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine9"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine9"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine10" type="StaticBody2D" parent="YSort"]
+position = Vector2(-360, 460)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine10"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine10"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Pine11" type="StaticBody2D" parent="YSort"]
+position = Vector2(140, 480)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Pine11"]
+texture = ExtResource("4_pine")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Pine11"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak0" type="StaticBody2D" parent="YSort"]
+position = Vector2(-420, -120)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak0"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak0"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak1" type="StaticBody2D" parent="YSort"]
+position = Vector2(-480, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak1"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak1"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak2" type="StaticBody2D" parent="YSort"]
+position = Vector2(420, -240)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak2"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak2"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak3" type="StaticBody2D" parent="YSort"]
+position = Vector2(700, 120)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak3"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak3"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak4" type="StaticBody2D" parent="YSort"]
+position = Vector2(-120, 440)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak4"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak4"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak5" type="StaticBody2D" parent="YSort"]
+position = Vector2(420, -480)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak5"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak5"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Oak6" type="StaticBody2D" parent="YSort"]
+position = Vector2(-200, -480)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Oak6"]
+texture = ExtResource("3_tree")
+offset = Vector2(0, -96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Oak6"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Bush0" type="StaticBody2D" parent="YSort"]
+position = Vector2(-350, -355)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush0"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush0"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush1" type="StaticBody2D" parent="YSort"]
+position = Vector2(-110, -355)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush1"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush1"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush2" type="StaticBody2D" parent="YSort"]
+position = Vector2(140, -355)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush2"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush2"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush3" type="StaticBody2D" parent="YSort"]
+position = Vector2(380, -355)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush3"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush3"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush4" type="StaticBody2D" parent="YSort"]
+position = Vector2(-620, 60)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush4"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush4"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush5" type="StaticBody2D" parent="YSort"]
+position = Vector2(510, -160)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush5"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush5"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush6" type="StaticBody2D" parent="YSort"]
+position = Vector2(260, 290)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush6"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush6"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Bush7" type="StaticBody2D" parent="YSort"]
+position = Vector2(-290, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Bush7"]
+texture = ExtResource("5_bush")
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Bush7"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_bush")
+
+[node name="Rock0" type="StaticBody2D" parent="YSort"]
+position = Vector2(-370, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Rock0"]
+texture = ExtResource("7_rock")
+offset = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Rock0"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Rock1" type="StaticBody2D" parent="YSort"]
+position = Vector2(250, 350)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Rock1"]
+texture = ExtResource("7_rock")
+offset = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Rock1"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Rock2" type="StaticBody2D" parent="YSort"]
+position = Vector2(650, 250)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Rock2"]
+texture = ExtResource("7_rock")
+offset = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Rock2"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Rock3" type="StaticBody2D" parent="YSort"]
+position = Vector2(-540, -220)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort/Rock3"]
+texture = ExtResource("7_rock")
+offset = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Rock3"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Flower0" type="Sprite2D" parent="YSort"]
+position = Vector2(-260, -240)
+texture = ExtResource("6_flower")
+
+[node name="Flower1" type="Sprite2D" parent="YSort"]
+position = Vector2(190, -250)
+texture = ExtResource("6_flower")
+
+[node name="Flower2" type="Sprite2D" parent="YSort"]
+position = Vector2(-120, 260)
+texture = ExtResource("6_flower")
+
+[node name="Flower3" type="Sprite2D" parent="YSort"]
+position = Vector2(120, 270)
+texture = ExtResource("6_flower")
+
+[node name="Flower4" type="Sprite2D" parent="YSort"]
+position = Vector2(390, -80)
+texture = ExtResource("6_flower")
+
+[node name="Flower5" type="Sprite2D" parent="YSort"]
+position = Vector2(-520, 260)
+texture = ExtResource("6_flower")
+
+[node name="Flower6" type="Sprite2D" parent="YSort"]
+position = Vector2(600, -320)
+texture = ExtResource("6_flower")
+
+[node name="Flower7" type="Sprite2D" parent="YSort"]
+position = Vector2(300, 440)
+texture = ExtResource("6_flower")
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(0, -640)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(0, 640)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(-960, 0)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(960, 0)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ControlsLabel" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 380.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "WASD / Arrow Keys: Jalan"
